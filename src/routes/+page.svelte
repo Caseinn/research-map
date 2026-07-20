@@ -221,7 +221,7 @@
 				<option value="newest">Newest</option>
 				<option value="oldest">Oldest</option>
 			</select>
-			<button disabled={!query.trim() || status === 'loading'}>
+			<button type="submit" disabled={status === 'loading'}>
 				{status === 'loading' ? 'Querying' : 'Search'}
 			</button>
 		</form>
