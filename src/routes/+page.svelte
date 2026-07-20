@@ -395,18 +395,11 @@
 				{/if}
 
 				<div class="link-row">
-					<button
-						onclick={() => window.open(selectedPaper.abstractUrl, '_blank', 'noopener,noreferrer')}
-					>
+					<a href={selectedPaper.abstractUrl} target="_blank" rel="noopener noreferrer">
 						Open arXiv
-					</button>
+					</a>
 					{#if selectedPaper.pdfUrl}
-						<button
-							onclick={() =>
-								window.open(selectedPaper.pdfUrl ?? '', '_blank', 'noopener,noreferrer')}
-						>
-							PDF
-						</button>
+						<a href={selectedPaper.pdfUrl} target="_blank" rel="noopener noreferrer"> PDF </a>
 					{/if}
 				</div>
 			{:else}
