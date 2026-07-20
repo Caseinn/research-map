@@ -4,18 +4,18 @@ This task list converts the PRD into an executable build plan. Work should proce
 
 ## Phase 0: Project Orientation
 
-- [ ] Inspect current Svelte/SvelteKit structure.
-- [ ] Identify main route/component entry points.
-- [ ] Identify existing styling conventions.
-- [ ] Identify available dependencies for XML parsing, visualization, icons, and testing.
-- [ ] Decide whether MVP will call arXiv directly from the browser or through a SvelteKit server route.
+- [x] Inspect current Svelte/SvelteKit structure.
+- [x] Identify main route/component entry points.
+- [x] Identify existing styling conventions.
+- [x] Identify available dependencies for XML parsing, visualization, icons, and testing.
+- [x] Decide whether MVP will call arXiv directly from the browser or through a SvelteKit server route.
 
 ## Phase 1: arXiv Data Foundation
 
 ### 1.1 Paper Model
 
-- [ ] Create a `Paper` TypeScript type.
-- [ ] Include fields for:
+- [x] Create a `Paper` TypeScript type.
+- [x] Include fields for:
   - `id`
   - `arxivId`
   - `title`
@@ -34,25 +34,25 @@ This task list converts the PRD into an executable build plan. Work should proce
 
 ### 1.2 arXiv Query Builder
 
-- [ ] Create helper for building arXiv API URLs.
-- [ ] Support plain topic search using `search_query=all:{query}`.
-- [ ] Support `start`.
-- [ ] Support `max_results`.
-- [ ] Support sort modes:
+- [x] Create helper for building arXiv API URLs.
+- [x] Support plain topic search using `search_query=all:{query}`.
+- [x] Support `start`.
+- [x] Support `max_results`.
+- [x] Support sort modes:
   - relevance/default
   - newest
   - oldest
-- [ ] Safely encode query parameters.
-- [ ] Prevent empty queries.
+- [x] Safely encode query parameters.
+- [x] Prevent empty queries.
 
 ### 1.3 arXiv Fetch Client
 
-- [ ] Create arXiv fetch function.
-- [ ] Fetch Atom XML via HTTP GET.
-- [ ] Return raw XML text.
-- [ ] Handle non-OK HTTP responses.
-- [ ] Handle network failures.
-- [ ] Add basic request status model:
+- [x] Create arXiv fetch function.
+- [x] Fetch Atom XML via HTTP GET.
+- [x] Return raw XML text.
+- [x] Handle non-OK HTTP responses.
+- [x] Handle network failures.
+- [x] Add basic request status model:
   - idle
   - loading
   - success
@@ -61,8 +61,8 @@ This task list converts the PRD into an executable build plan. Work should proce
 
 ### 1.4 XML Parser
 
-- [ ] Parse Atom XML into paper entries.
-- [ ] Extract:
+- [x] Parse Atom XML into paper entries.
+- [x] Extract:
   - title
   - summary
   - authors
@@ -74,10 +74,10 @@ This task list converts the PRD into an executable build plan. Work should proce
   - categories
   - comment
   - journal reference
-- [ ] Handle missing optional fields.
-- [ ] Normalize whitespace in titles and summaries.
-- [ ] Extract `arxivId` from abstract URL.
-- [ ] Derive `year` from published date.
+- [x] Handle missing optional fields.
+- [x] Normalize whitespace in titles and summaries.
+- [x] Extract `arxivId` from abstract URL.
+- [x] Derive `year` from published date.
 
 ### 1.5 Fixtures And Validation
 
@@ -95,80 +95,80 @@ This task list converts the PRD into an executable build plan. Work should proce
 
 ### 2.1 Search Controls
 
-- [ ] Build search input.
-- [ ] Add submit button.
-- [ ] Submit on Enter.
-- [ ] Add result count selector.
-- [ ] Add sort selector.
-- [ ] Disable submit for empty query.
-- [ ] Show current query state.
+- [x] Build search input.
+- [x] Add submit button.
+- [x] Submit on Enter.
+- [x] Add result count selector.
+- [x] Add sort selector.
+- [x] Disable submit for empty query.
+- [x] Show current query state.
 
 ### 2.2 Result States
 
-- [ ] Build initial empty state.
-- [ ] Build loading state.
-- [ ] Build API error state.
-- [ ] Build no-results state.
-- [ ] Build filtered-empty state.
+- [x] Build initial empty state.
+- [x] Build loading state.
+- [x] Build API error state.
+- [x] Build no-results state.
+- [x] Build filtered-empty state.
 
 ### 2.3 Paper List
 
-- [ ] Build paper list component.
-- [ ] Show title.
-- [ ] Show authors.
-- [ ] Show year.
-- [ ] Show primary category.
-- [ ] Show abstract preview.
-- [ ] Support item selection.
-- [ ] Highlight selected item.
-- [ ] Keep long text visually contained.
+- [x] Build paper list component.
+- [x] Show title.
+- [x] Show authors.
+- [x] Show year.
+- [x] Show primary category.
+- [x] Show abstract preview.
+- [x] Support item selection.
+- [x] Highlight selected item.
+- [x] Keep long text visually contained.
 
 ### 2.4 Paper Detail Panel
 
-- [ ] Build detail panel component.
-- [ ] Show full paper title.
-- [ ] Show authors.
-- [ ] Show published date.
-- [ ] Show updated date.
-- [ ] Show primary category.
+- [x] Build detail panel component.
+- [x] Show full paper title.
+- [x] Show authors.
+- [x] Show published date.
+- [x] Show updated date.
+- [x] Show primary category.
 - [ ] Show all categories.
-- [ ] Show full abstract.
-- [ ] Show arXiv page link.
-- [ ] Show PDF link when available.
-- [ ] Show comment when available.
-- [ ] Show journal reference when available.
+- [x] Show full abstract.
+- [x] Show arXiv page link.
+- [x] Show PDF link when available.
+- [x] Show comment when available.
+- [x] Show journal reference when available.
 
 ## Phase 3: Filtering And Sorting
 
 ### 3.1 Category Filter
 
-- [ ] Derive unique categories from loaded papers.
-- [ ] Add category filter UI.
+- [x] Derive unique categories from loaded papers.
+- [x] Add category filter UI.
 - [ ] Support selecting one or more categories.
-- [ ] Update list and map together.
+- [x] Update list and map together.
 - [ ] Add clear filter action.
 
 ### 3.2 Year Filter
 
-- [ ] Derive year range from loaded papers.
-- [ ] Add year filter UI.
+- [x] Derive year range from loaded papers.
+- [x] Add year filter UI.
 - [ ] Support selecting year or range.
-- [ ] Update list and map together.
+- [x] Update list and map together.
 - [ ] Handle papers with missing year.
 
 ### 3.3 Text Filter
 
-- [ ] Add filter within current results.
-- [ ] Match against title.
-- [ ] Match against authors.
-- [ ] Match against abstract.
-- [ ] Keep filter local to current loaded results.
+- [x] Add filter within current results.
+- [x] Match against title.
+- [x] Match against authors.
+- [x] Match against abstract.
+- [x] Keep filter local to current loaded results.
 
 ### 3.4 Sorting
 
-- [ ] Sort by relevance/default order.
-- [ ] Sort by newest.
-- [ ] Sort by oldest.
+- [x] Sort by relevance/default order.
+- [x] Sort by newest.
+- [x] Sort by oldest.
 - [ ] Ensure sorting applies after filters.
 - [ ] Keep selected paper stable when possible.
 
@@ -213,10 +213,10 @@ This task list converts the PRD into an executable build plan. Work should proce
 ### 5.1 Bookmark State
 
 - [ ] Add bookmark action to paper list.
-- [ ] Add bookmark action to detail panel.
-- [ ] Store bookmarks in local storage.
-- [ ] Restore bookmarks on page load.
-- [ ] Keep bookmark state synced across views.
+- [x] Add bookmark action to detail panel.
+- [x] Store bookmarks in local storage.
+- [x] Restore bookmarks on page load.
+- [x] Keep bookmark state synced across views.
 
 ### 5.2 Saved Papers View
 
@@ -366,13 +366,13 @@ The first sprint should stop when the app can search arXiv, parse real results, 
 
 Sprint 1 scope:
 
-- [ ] Paper type.
-- [ ] arXiv URL builder.
-- [ ] arXiv fetch function.
-- [ ] Atom XML parser.
-- [ ] Search input.
-- [ ] Results list.
-- [ ] Detail panel.
-- [ ] Loading, empty, and error states.
+- [x] Paper type.
+- [x] arXiv URL builder.
+- [x] arXiv fetch function.
+- [x] Atom XML parser.
+- [x] Search input.
+- [x] Results list.
+- [x] Detail panel.
+- [x] Loading, empty, and error states.
 
 Do not start the map visualization until this data loop is working.

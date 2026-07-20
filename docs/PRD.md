@@ -284,21 +284,21 @@ Suggested model:
 
 ```ts
 type Paper = {
-  id: string;
-  arxivId: string;
-  title: string;
-  summary: string;
-  authors: string[];
-  published: string;
-  updated: string;
-  year: number | null;
-  primaryCategory: string | null;
-  categories: string[];
-  abstractUrl: string;
-  pdfUrl: string | null;
-  comment: string | null;
-  journalRef: string | null;
-  bookmarked: boolean;
+	id: string;
+	arxivId: string;
+	title: string;
+	summary: string;
+	authors: string[];
+	published: string;
+	updated: string;
+	year: number | null;
+	primaryCategory: string | null;
+	categories: string[];
+	abstractUrl: string;
+	pdfUrl: string | null;
+	comment: string | null;
+	journalRef: string | null;
+	bookmarked: boolean;
 };
 ```
 
