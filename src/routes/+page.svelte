@@ -164,10 +164,26 @@
 </script>
 
 <svelte:head>
-	<title>Research Map</title>
+	<title>Research Map | arXiv Paper Explorer</title>
 	<meta
 		name="description"
-		content="A visual arXiv explorer for discovering and saving research papers."
+		content="Search arXiv papers, filter research results, inspect metadata, and save papers for later review."
+	/>
+	<meta name="application-name" content="Research Map" />
+	<meta name="theme-color" content="#f1f5f9" />
+	<meta name="robots" content="index, follow" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Research Map" />
+	<meta
+		name="twitter:description"
+		content="A focused arXiv paper explorer for searching, filtering, inspecting, and saving research papers."
+	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Research Map" />
+	<meta property="og:title" content="Research Map | arXiv Paper Explorer" />
+	<meta
+		property="og:description"
+		content="Search arXiv papers, filter research results, inspect metadata, and save papers for later review."
 	/>
 </svelte:head>
 
@@ -205,7 +221,7 @@
 				<option value="newest">Newest</option>
 				<option value="oldest">Oldest</option>
 			</select>
-			<button disabled={!query.trim() || status === 'loading'}>
+			<button type="submit" disabled={status === 'loading'}>
 				{status === 'loading' ? 'Querying' : 'Search'}
 			</button>
 		</form>

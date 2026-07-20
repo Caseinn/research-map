@@ -65,7 +65,7 @@ function buildSearchQuery(query: string) {
 		return `all:${escapedQuery}`;
 	}
 
-	return `ti:"${escapedQuery}" OR ${terms.map((term) => `all:${term}`).join(' AND ')}`;
+	return terms.map((term) => `all:${term}`).join(' AND ');
 }
 
 export function parseArxivXml(xml: string): RawPaper[] {
@@ -76,22 +76,25 @@ export function parseArxivXml(xml: string): RawPaper[] {
 		throw new Error('Unable to parse arXiv response.');
 	}
 
-	return Array.from(document.querySelectorAll('entry')).map((entry) => {
+	return Array.from(document.getElementsByTagName('entry')).map((entry) => {
 		const id = text(entry, 'id');
 		const title = cleanWhitespace(text(entry, 'title'));
 		const summary = cleanWhitespace(text(entry, 'summary'));
 		const published = text(entry, 'published');
 		const updated = text(entry, 'updated');
-		const authors = Array.from(entry.querySelectorAll('author name'))
-			.map((author) => cleanWhitespace(author.textContent ?? ''))
+		const authors = Array.from(entry.getElementsByTagName('author'))
+			.map((author) => cleanWhitespace(text(author, 'name')))
 			.filter(Boolean);
-		const links = Array.from(entry.querySelectorAll('link'));
+		const links = Array.from(entry.getElementsByTagName('link'));
 		const pdfUrl =
 			links.find((link) => link.getAttribute('title') === 'pdf')?.getAttribute('href') ?? null;
 		const abstractUrl =
 			links.find((link) => link.getAttribute('rel') === 'alternate')?.getAttribute('href') ?? id;
-		const primaryCategory = entry.querySelector('primary_category')?.getAttribute('term') ?? null;
-		const categories = Array.from(entry.querySelectorAll('category'))
+		const primaryCategory =
+			entry.getElementsByTagName('arxiv:primary_category')[0]?.getAttribute('term') ??
+			entry.getElementsByTagName('primary_category')[0]?.getAttribute('term') ??
+			null;
+		const categories = Array.from(entry.getElementsByTagName('category'))
 			.map((category) => category.getAttribute('term'))
 			.filter((category): category is string => Boolean(category));
 

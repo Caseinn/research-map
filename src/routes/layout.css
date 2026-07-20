@@ -33,7 +33,7 @@
 	}
 
 	.topbar {
-		@apply grid items-center gap-4 border-b border-slate-300 bg-white px-4;
+		@apply relative z-10 grid items-center gap-4 border-b border-slate-300 bg-white px-4;
 		grid-template-columns: 240px minmax(280px, 1fr);
 	}
 
@@ -91,7 +91,11 @@
 	}
 
 	.searchbar button:disabled {
-		@apply cursor-not-allowed bg-slate-200 text-slate-500;
+		@apply cursor-default bg-slate-200 text-slate-500;
+	}
+
+	.searchbar button {
+		@apply cursor-pointer;
 	}
 
 	.shell {
@@ -363,6 +367,12 @@
 @media (max-width: 1200px) {
 	.workspace {
 		@apply h-auto min-h-dvh overflow-visible;
+		grid-template-rows: auto 1fr;
+	}
+
+	.topbar {
+		@apply h-auto p-3;
+		grid-template-columns: 1fr;
 	}
 
 	.shell {
@@ -376,13 +386,8 @@
 }
 
 @media (max-width: 900px) {
-	.topbar {
-		@apply h-auto p-3;
-		grid-template-columns: 1fr;
-	}
-
 	.searchbar {
-		grid-template-columns: 1fr 72px;
+		grid-template-columns: minmax(0, 1fr) 76px;
 	}
 
 	.searchbar select,
@@ -413,6 +418,10 @@
 @media (max-width: 560px) {
 	.searchbar {
 		grid-template-columns: 1fr;
+	}
+
+	.searchbar button {
+		@apply w-full;
 	}
 
 	.canvas-head {
