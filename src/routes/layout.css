@@ -86,7 +86,7 @@
 	.section-head button,
 	.drawer-actions button,
 	.canvas-state button,
-	.link-row button {
+	.link-row a {
 		@apply h-10 border border-slate-300 bg-slate-950 px-3.5 font-bold text-white no-underline;
 	}
 
@@ -285,7 +285,7 @@
 	}
 
 	.drawer-actions button,
-	.link-row button {
+	.link-row a {
 		@apply h-9 bg-white text-slate-950;
 	}
 
